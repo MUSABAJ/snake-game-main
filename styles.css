@@ -1,96 +1,280 @@
-body {
-  font-family: "Inter", serif;
-  font-size: 32px;
-  background-color: #010101;
-  color: #fff;
-  overflow: overlay;
-  margin: 0;
+/* ==========================================================================
+   Tokens — dark (default)
+   ========================================================================== */
+:root {
+  color-scheme: dark;
+
+  --bg: #0b0d10;              /* page, near-black but blue-cast */
+  --surface: #13161b;         /* canvas plate */
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --text: #e8eaed;            /* primary, never pure white */
+  --muted: #767d88;           /* labels, footer */
+
+  --accent: #f6ca9f;          /* warm sand — the single hue */
+
+  --radius: 14px;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --canvas-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04),
+    0 24px 60px -20px rgba(0, 0, 0, 0.85);
 }
 
+/* ==========================================================================
+   Tokens — light
+   ========================================================================== */
 body.light-theme {
-  background-color: #f2f2f2;
-  color: #232323;
+  color-scheme: light;
+
+  --bg: #f6f7f6;              /* warm off-white, no glare */
+  --surface: #eceeed;
+  --border: rgba(15, 18, 22, 0.09);
+  --border-strong: rgba(15, 18, 22, 0.2);
+
+  --text: #14171a;
+  --muted: #767d86;
+
+  --accent: #b5772e;          /* sand, darkened for contrast */
+
+  --canvas-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9),
+    0 20px 44px -22px rgba(15, 18, 22, 0.28);
 }
 
-body.light-theme #footer {
-  color: #b5b5b5;
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-body.light-theme #footer a {
-  color: #8a8a8a;
+html {
+  height: 100%;
 }
 
-body.light-theme #high-score-label {
-  color: #999;
+body {
+  min-height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--bg);
+  overflow: hidden;
+  overscroll-behavior: none;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color 0.4s var(--ease),
+    color 0.4s var(--ease);
 }
 
-body.light-theme #score-label {
-  color: #999;
+a {
+  color: inherit;
 }
 
-body.light-theme #score {
-  color: #b5772e;
-}
-
+/* ==========================================================================
+   Score
+   ========================================================================== */
 #score-container {
-  position: relative;
+  flex: 0 0 auto;
+  padding: 1.5rem 0 1.1rem;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  user-select: none;
+  pointer-events: none;
+  z-index: 2;
 }
 
-#game-canvas {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  touch-action: none;
-}
-
-#score-container {
-  top: 0.8em;
-  text-align: center;
-}
-
-#score-label {
-  margin-bottom: 0px;
-  color: #858585;
+#score-label,
+#high-score-label {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.4s var(--ease);
 }
 
 #score {
-  font-size: 80px;
-  color: #f9e6cf;
   margin: 0;
+  font-size: clamp(40px, 8vw, 64px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  color: var(--text);
+  will-change: transform;
+  transition: color 0.4s var(--ease);
+}
+
+#high-score {
+  color: var(--accent);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 #high-score-label {
-  font-size: 14px;
-  color: #858585;
-  margin: 4px 0 0;
+  letter-spacing: 0.1em;
+  text-transform: none;
+  font-size: 12px;
+  font-weight: 500;
 }
 
+#score.bump {
+  animation: score-bump 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes score-bump {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+/* ==========================================================================
+   Canvas
+   ========================================================================== */
+#game-canvas {
+  display: block;
+  margin: auto 0;
+
+  width: min(92vw, 66vh, 540px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--canvas-shadow);
+
+  touch-action: none;
+  image-rendering: pixelated;
+  transition:
+    box-shadow 0.4s var(--ease),
+    border-color 0.4s var(--ease),
+    background-color 0.4s var(--ease);
+}
+
+/* ==========================================================================
+   Theme toggle
+   ========================================================================== */
 #theme-toggle {
-  position: absolute;
-  top: 0.8em;
-  right: 0.8em;
-  z-index: 1;
-  background: none;
-  border: none;
-  font-size: 24px;
+  position: fixed;
+  top: 1.15rem;
+  right: 1.15rem;
+  z-index: 10;
+
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+
+  font-size: 16px;
+  line-height: 1;
+  color: var(--muted);
   cursor: pointer;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+
+  transition:
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    background-color 0.25s var(--ease),
+    transform 0.3s var(--ease);
 }
 
+#theme-toggle:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+  transform: rotate(-10deg) scale(1.06);
+}
+
+#theme-toggle:active {
+  transform: scale(0.94);
+}
+
+#theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
 #footer {
-  position: absolute;
-  margin: 0;
-  width: 100%;
-  bottom: 1em;
-  color: #3d3d3d;
-}
-
-#footer p {
-  font-size: 14px;
-  font-style: italic;
+  flex: 0 0 auto;
+  padding: 0 0 1.1rem;
   text-align: center;
 }
 
-#footer a {
-  color: #5d5d5d;
+#footer p {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+  transition: color 0.4s var(--ease);
 }
+
+#footer a {
+  color: var(--text);
+  text-decoration: none;
+  opacity: 0.6;
+  border-bottom: 1px solid transparent;
+  transition:
+    opacity 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+
+#footer a:hover {
+  opacity: 1;
+  border-bottom-color: var(--accent);
+}
+
+#footer a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 420px) {
+  #score-container { padding-top: 1.1rem; }
+  #theme-toggle    { width: 34px; height: 34px; font-size: 14px; }
+  #footer p        { font-size: 11px; }
+}
+
+@media (max-height: 560px) {
+  #score-container { padding: 0.75rem 0 0.5rem; }
+  #score           { font-size: 34px; }
+  #game-canvas     { width: min(88vw, 58vh, 420px); }
+  #footer          { padding-bottom: 0.5rem; }
+}
+
+/* ==========================================================================
+   Motion preferences
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+} 
