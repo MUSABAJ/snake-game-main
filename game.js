@@ -303,7 +303,7 @@ function drawWelcomeScreen() {
   ctx.fillText("SNAKE", canvasCenterX, canvasCenterY - 110);
   ctx.fillStyle = palette.snake;
   ctx.font = "14px 'Inter', sans-serif";
-  ctx.fillText("by Ahmed El-Shinawy", canvasCenterX, canvasCenterY - 90);
+  ctx.fillText("", canvasCenterX, canvasCenterY - 90);
 
   if (mod(gameTickCount, 3) !== 0) {
     ctx.fillText("Press any key to PLAY", canvasCenterX, canvasCenterY + 130);
