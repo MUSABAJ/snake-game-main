@@ -1,0 +1,96 @@
+body {
+  font-family: "Inter", serif;
+  font-size: 32px;
+  background-color: #010101;
+  color: #fff;
+  overflow: overlay;
+  margin: 0;
+}
+
+body.light-theme {
+  background-color: #f2f2f2;
+  color: #232323;
+}
+
+body.light-theme #footer {
+  color: #b5b5b5;
+}
+
+body.light-theme #footer a {
+  color: #8a8a8a;
+}
+
+body.light-theme #high-score-label {
+  color: #999;
+}
+
+body.light-theme #score-label {
+  color: #999;
+}
+
+body.light-theme #score {
+  color: #b5772e;
+}
+
+#score-container {
+  position: relative;
+}
+
+#game-canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  touch-action: none;
+}
+
+#score-container {
+  top: 0.8em;
+  text-align: center;
+}
+
+#score-label {
+  margin-bottom: 0px;
+  color: #858585;
+}
+
+#score {
+  font-size: 80px;
+  color: #f9e6cf;
+  margin: 0;
+}
+
+#high-score-label {
+  font-size: 14px;
+  color: #858585;
+  margin: 4px 0 0;
+}
+
+#theme-toggle {
+  position: absolute;
+  top: 0.8em;
+  right: 0.8em;
+  z-index: 1;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+#footer {
+  position: absolute;
+  margin: 0;
+  width: 100%;
+  bottom: 1em;
+  color: #3d3d3d;
+}
+
+#footer p {
+  font-size: 14px;
+  font-style: italic;
+  text-align: center;
+}
+
+#footer a {
+  color: #5d5d5d;
+}
